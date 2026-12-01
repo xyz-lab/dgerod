@@ -26,7 +26,7 @@ Captions and links of the photos in the home page slideshow.
 | <img src="11-4.jpg" width="120"><br>`11-4.jpg` | Virtual Robot Simulator as a GUI component for Robstar (2007–2008) | projects/#vrs |
 | <img src="12-1.jpg" width="120"><br>`12-1.jpg` | Security mobile robot developed for MoviRobotics (2008) | projects/#movirobotics |
 | <img src="13-1.jpg" width="120"><br>`13-1.jpg` | Motion Control Engine of NJ (2009) | projects/#mce |
-| <img src="14-1.jpg" width="120"><br>`14-1.jpg` | OMRON Trajexia motion controller (2010–2011) | projects/#trajexia |
+| <img src="14-1.png" width="120"><br>`14-1.jpg` | OMRON Trajexia motion controller (2010–2011) | projects/#trajexia |
 | <img src="15-1.jpg" width="120"><br>`15-1.jpg` | Delta-3 robot (2011) | projects/#nj-robotics |
 | <img src="15-2.jpg" width="120"><br>`15-2.jpg` | Building a cardboard model of a delta-3 robot (2011) | blog/2010/09/25/studying-delta-3-robot.html |
 | <img src="15-4.png" width="120"><br>`15-4.png` | Workspace of a delta-3 robot computed in Scilab (2011) | |
