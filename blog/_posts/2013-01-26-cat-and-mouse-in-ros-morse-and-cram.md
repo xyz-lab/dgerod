@@ -5,7 +5,7 @@ tags: control ai_planning CRAM mobile_robot MORSE ROS simulation robotics
  
 # 'Cat and mouse' game using ROS, Morse and CRAM
 
-This is my first work using the [Cognitive Robot Abstract Machine](http://ias.in.tum.de/research/cram) (CRAM). It is an implementation of the "cat and mouse" game using [MORSE](http://www.openrobots.org/wiki/morse/), [ROS](http://www.ros.org) and [CRAM](http://www.ros.org/wiki/cram_core) as controller of the cat.
+This is my first work using the [Cognitive Robot Abstract Machine](https://cram-system.org/) (CRAM). It is an implementation of the "cat and mouse" game using [MORSE](http://www.openrobots.org/wiki/morse/), [ROS](http://www.ros.org) and [CRAM](http://www.ros.org/wiki/cram_core) as controller of the cat.
 
 The mouse is controlled by the user using the keyboard and the cat follows the mouse using a CRAM plan. 
 

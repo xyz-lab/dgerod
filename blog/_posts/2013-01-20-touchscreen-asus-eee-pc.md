@@ -16,4 +16,4 @@ Finally I did it! After thinking some time on it, my Asus Eee PC 900A is touchab
 
 And it is really cool!!! 
 
-You can see all the pictures I did during the work [here](https://get.google.com/albumarchive/101542046887408327725/album/AF1QipOGtrBOVT0Wmqr9JjC4WJSI54hYBnWXBIcajGXU).
+You can see all the pictures I did during the work [here](https://photos.app.goo.gl/uM9oVyiXXa4cxc1b9).

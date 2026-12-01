@@ -7,7 +7,7 @@ tags: robotics delta-2_robot robot kinematics algorithms note
 
 A [delta-2 robot](https://www.youtube.com/watch?v=57WoQSqxPW0) is a parallel robot composed by two legs, each one has three rational joints but only the one attached to the fixed-frame (or top-plate) is not a passive joint. Therefore, to move the end-effector position (TCP-0) of the robot the two active joints must be controlled.
 
-The delta-2 robot can be seen as a simplification of the [delta-3 robot](http://en.wikipedia.org/wiki/Delta_robot), and it is usually used in the packaging industry for pick products on a conveyor belt. You can see some models [here](https://www.google.com/search?q=delta+3+robot).
+The delta-2 robot can be seen as a simplification of the [delta-3 robot](http://en.wikipedia.org/wiki/Delta_robot), and it is usually used in the packaging industry for pick products on a conveyor belt.
 
 ![image](https://user-images.githubusercontent.com/1392333/150633759-a5bd9f3d-a10a-4ef1-a8fb-4810e656feda.png)
 

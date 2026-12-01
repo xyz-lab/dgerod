@@ -5,7 +5,7 @@ tags: robotics delta-3_robot ROS visualizer robot ECAT
 
 # A visualizer for our robots done using ROS and EtherCAT
 
-In the MDT we were thinking about using ROS as development framework to make our life easy when we develop our own machine controller, the NJ controller that integrates [robotics functions](http://industrial.omron.eu/en/products/catalogue/motion_and_drives/machine_automation_controllers/nj_series/nj5_robotics/default.html).
+In the MDT we were thinking about using ROS as development framework to make our life easy when we develop our own machine controller, the NJ controller that integrates robotics functions.
 
 ![image](https://user-images.githubusercontent.com/1392333/153720224-1dd30418-bf0c-41b3-8b62-a8193aae4ddf.png)
 
