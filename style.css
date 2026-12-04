@@ -279,7 +279,7 @@ a.tag.active:hover { background: #9e2f23; border-color: #9e2f23; color: #fff; }
   border-radius: 10px;
   color: var(--muted);
 }
-.post-content img { max-width: 100%; height: auto; }
+.post-content img, .post-content video { max-width: 100%; height: auto; }
 .post-content h2 { border-bottom: 1px solid var(--border); }
 .post-content pre, .post-content code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
