@@ -20,7 +20,7 @@ ctrl-sw is split into two libraries:
 
 Because the core is only loaded at run time, a different version of `ctrl-sw.core.so` can be deployed with the same application, as long as the ABI between the two versions has not been broken.
 
-![Libraries of ctrl-sw: robot_firmware links ctrl-sw.api.a at build time, and its LibraryLoader opens ctrl-sw.core.so at run time](/blog/images/ctrl-sw-libraries.png)
+![Libraries of ctrl-sw: robot_firmware links ctrl-sw.api.a at build time, and its LibraryLoader opens ctrl-sw.core.so at run time](/blog/files/ctrl-sw-libraries.png)
 
 Notice that the diagram contains **two copies of `ctrl-sw.utils`**:
 

@@ -17,13 +17,13 @@ The delta-3 robot (DR-3) is composed by two parallel platforms named as End-Effe
 
 The Fixed-Frame (FF) is usually attached to a fixed surface and the tool of the robot is mounted in the TCP-0 which is placed on the center of the End-Effector. The End-Effector (EE) could also be named as travel plate because it is the mobile base of the robot.
 
-![image](https://user-images.githubusercontent.com/1392333/153739553-6e34f236-a12c-4f32-977a-aca76f8d974b.png)
+![image](/blog/files/kinematics-delta-3-robot-1.png)
 
 Scheme of delta-3 robot
 
 Each leg is composed by two links and three joints (RUU); the actuated joint is rotational (R) and the two passive joints are universal (U). And their position in the robot is named as Fi, Gi and Ei (see previous figure), respectively; where the index i is the number of the leg (1, 2 or 3).
 
-![image](https://user-images.githubusercontent.com/1392333/153739558-806230b1-b105-467b-b3ce-acad61be107f.png) ![image](https://user-images.githubusercontent.com/1392333/153739561-b15d216b-20c3-4650-aead-44ad7bd1b54d.png)
+![image](/blog/files/kinematics-delta-3-robot-2.png) ![image](/blog/files/kinematics-delta-3-robot-3.png)
 
 Spheres defined by the passive joints (placed in G and E) and Link 2, and circle defined by the actuated joint placed in F and Link1
 

@@ -7,7 +7,7 @@ tags: control robotics delta-2_robot servo-drives prototype CAD
 
 After developing the kinematics algorithms of a delta-2 robot, I want to test it in a real environment. For doing this we built the links using cardboard and connect them to real servo-drives. 
 
-<iframe id="video" src="https://www.youtube.com/embed/cc2xYT8JAiE" 
+<iframe id="video" src="https://www.youtube-nocookie.com/embed/cc2xYT8JAiE" 
     width="560" 
     height="315"
     frameborder="0" 

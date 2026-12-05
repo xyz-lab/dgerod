@@ -7,7 +7,7 @@ tags: control LWR robot MORSE MoveIt ROS simulation
 
 Example to control a simulated robot in [MORSE](http://morse-simulator.github.io) using [MoveIt](http://moveit.ros.org) package from [ROS](http://www.ros.org).
 
-<iframe id="video" src="https://www.youtube.com/embed/NkPyGqfW1sA" 
+<iframe id="video" src="https://www.youtube-nocookie.com/embed/NkPyGqfW1sA" 
     width="560" 
     height="315"
     frameborder="0" 

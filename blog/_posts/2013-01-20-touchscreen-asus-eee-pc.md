@@ -7,7 +7,7 @@ tags: computer electronics hardware touch-screen
 
 Finally I did it! After thinking some time on it, my Asus Eee PC 900A is touchable now...
 
-<iframe id="video" src="https://www.youtube.com/embed/jWWZtiM083c" 
+<iframe id="video" src="https://www.youtube-nocookie.com/embed/jWWZtiM083c" 
     width="560" 
     height="315"
     frameborder="0" 

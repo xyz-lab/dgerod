@@ -9,7 +9,7 @@ This is my first work using the [Cognitive Robot Abstract Machine](https://cram-
 
 The mouse is controlled by the user using the keyboard and the cat follows the mouse using a CRAM plan. 
 
-<iframe id="video" src="https://www.youtube.com/embed/CscEglTKEIU" 
+<iframe id="video" src="https://www.youtube-nocookie.com/embed/CscEglTKEIU" 
     width="560" 
     height="315"
     frameborder="0" 
