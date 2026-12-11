@@ -19,6 +19,7 @@ description: "Robotics, computer vision and software projects by Diego Escudero,
   <main>
     <section class="box">
       <h2>Projects</h2>
+      <p>A selection of the most representative projects I have worked on.</p>
 
       <article class="case" id="next-gen-fixed-robots">
         <img src="next-gen-fixed-robots.jpg" alt="Silhouette of an industrial robot arm with a gripper in a dark factory">
@@ -49,10 +50,12 @@ description: "Robotics, computer vision and software projects by Diego Escudero,
             parts from containers and grouping them into kits for a flexible machine. To
             cope with new parts and tasks, a robot has to link its symbolic actions, such as
             find-part, to low-level instructions, such as move-arm-to.</p>
-          <p>I proposed GP-CBT, an algorithm that combines genetic programming with
-            conditional behavior trees to learn those links automatically, under the
-            supervision of an operator who can add task requirements. Knowledge from tasks
-            already learned speeds up new ones.</p>
+          <p>I developed an anchoring framework for robotic “intelligent” kitting that
+            lets a robot anchor the objects and actions of a new task through learning and
+            human supervision. At its core is GP-CBT, an algorithm that combines genetic
+            programming with conditional behavior trees to learn those links automatically,
+            lets the operator add task requirements, and reuses knowledge from tasks already
+            learned.</p>
           <p>The behavior trees were learned in an environment based on ARIAC 2018 and then
             run on two real Omron robots, the i4L-350 and the TM5-900, showing that they can
             be transferred between robots.</p>

@@ -36,6 +36,6 @@ Captions and links of the photos in the home page slideshow.
 | <img src="21-1.jpg" width="120"><br>`21-1.jpg` | KUKA LWR simulated in MORSE and controlled with ROS and MoveIt (2014) | blog/2014/06/10/control-klwr-using-morse-and-ros.html |
 | <img src="22-1.jpg" width="120"><br>`22-1.jpg` | Application in C++, Qt and OpenGL to simulate a RU link (2014) | blog/2014/07/01/app-simulate-RU-link.html |
 | <img src="23-2.png" width="120"><br>`23-2.png` | Visualizer of delta robots done with ROS and EtherCAT (2015) | blog/2015/04/19/robot-visualizer-using-ros-and-ecat.html |
-| <img src="23a-1.png" width="120"><br>`23a-1.png` | Sysmac Library to control robots from an NJ/NX/NY controller over EtherNet/IP (2016). Image: OMRON | projects/#sysmac-library-adept |
-| <img src="23b-1.jpg" width="120"><br>`23b-1.jpg` | Robotic Integrated Controller: one controller for PLC, motion and robots (2017–2020). Image: OMRON | projects/#ric |
+| <img src="23a-1.png" width="120"><br>`23a-1.png` | Sysmac Library to control robots from NJ/NX/NY over EtherNet/IP (2016). Image: OMRON | projects/#sysmac-library-adept |
+| <img src="23b-1.jpg" width="120"><br>`23b-1.jpg` | Robotic Integrated Controller: PLC, motion and robots in one (2017–2020). Image: OMRON | projects/#ric |
 | <img src="24-1.jpg" width="120"><br>`24-1.jpg` | Robot with a wrist camera executing behavior trees learned in my PhD thesis (2025) | projects/#phd |
