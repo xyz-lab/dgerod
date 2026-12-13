@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: markdown documentation tools software
+tags: markdown documentation tools software html
 ---
 
 # Technical Notes Publisher (tnp): from Markdown notes to self-contained HTML
