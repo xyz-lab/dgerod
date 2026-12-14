@@ -26,12 +26,9 @@
         <p class="slide-caption" aria-live="polite"></p>
         <div class="slide-nav"></div>
       </div>
-      <div class="portfolio-grid" id="projects"></div>
-      <p class="fallback" id="projects-fallback">If the projects do not load, see them all in <a href="projects/">Projects</a>.</p>
-      <p class="more"><a href="projects/">All projects →</a></p>
-      <div class="portfolio-grid repos-grid" id="repos" hidden></div>
-      <p class="fallback" id="repos-fallback">If the repositories do not load, see them all on <a href="https://github.com/dgerod?tab=repositories">GitHub</a>.</p>
-      <p class="more" id="repos-more"><a href="https://github.com/dgerod?tab=repositories">All repositories →</a></p>
+      <ul class="project-list" id="projects"></ul>
+      <p class="fallback" id="portfolio-fallback" hidden></p>
+      <p class="more"><a href="projects/">All projects →</a> · <a href="https://github.com/dgerod?tab=repositories">All repositories →</a></p>
     </section>
 
     <section class="box">
@@ -121,7 +118,7 @@
         }
         function restart() {
           clearInterval(timer);
-          timer = setInterval(function () { show((current + 1) % SLIDES.length); }, 4000);
+          timer = setInterval(function () { show((current + 1) % SLIDES.length); }, 3000);
         }
         function step(d) { show((current + d + SLIDES.length) % SLIDES.length); }
         [["prev", "‹", "Previous image", -1], ["next", "›", "Next image", 1]].forEach(function (a) {
@@ -159,18 +156,19 @@
     })();
   </script>
   <script>
-    // Portfolio projects, shown as cards under the slideshow, in two blocks:
-    //  1. #projects: the entries of projects/index.html with the class "portfolio",
-    //     linking to their entry in the Projects page, followed by "All projects";
-    //  2. #repos: the GitHub repos of USER with the topic "portfolio", linking to the
-    //     repo. Hidden if there are none, and then its fallback message is shown;
-    //     the "All repositories" link below it is always shown.
-    // Each block is sorted alphabetically by title. Each source is optional: if one
-    // fails, the other is still shown. If the projects fail, the fallback stays visible.
+    // Portfolio, shown as a single list under the slideshow. It merges:
+    //  - the entries of projects/index.html with the class "portfolio", linking to
+    //    their entry in the Projects page;
+    //  - the GitHub repos of USER with the topic "portfolio", linking to the repo;
+    //    their meta line starts with the year the repo was created.
+    // The list is sorted alphabetically by title. Each source is optional: if one fails,
+    // the other is still shown, and #portfolio-fallback says which one could not be
+    // loaded (or that neither could). A source that answers with no entries is not a
+    // failure. The "All projects" and "All repositories" links below are always shown.
     (function () {
       var PAGE = "projects/", USER = "dgerod", TOPIC = "portfolio", MAX_TEXT = 170;
-      var box = document.getElementById("projects"), repoBox = document.getElementById("repos");
-      if (!box || !repoBox || !window.fetch || !window.DOMParser) return;
+      var box = document.getElementById("projects");
+      if (!box || !window.fetch || !window.DOMParser) return;
 
       function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -185,14 +183,14 @@
         if (text.length > MAX_TEXT) text = text.slice(0, text.lastIndexOf(" ", MAX_TEXT)) + "…";
         return text;
       }
-      function card(title, href, text, meta) {
-        var c = el("article", "project"), h3 = el("h3"), a = el("a", "", title);
+      function item(title, href, text, meta) {
+        var c = el("li"), h3 = el("h3"), a = el("a", "", title);
         a.href = href;
         h3.appendChild(a);
         c.appendChild(h3);
-        c.appendChild(el("p", "", text));
-        c.appendChild(el("span", "meta", meta));
-        return c;
+        if (meta) c.appendChild(el("span", "meta", meta));
+        if (text) c.appendChild(el("p", "", text));
+        return { node: c, title: title };
       }
 
       var fromSite = fetch(PAGE)
@@ -202,12 +200,12 @@
           return Array.prototype.map.call(doc.querySelectorAll("article.case.portfolio"), function (art) {
             var title = art.querySelector("h3"), meta = art.querySelector(".case-meta");
             var text = art.querySelector(".case-meta ~ p:not(.case-links)");
-            return card(title ? title.textContent.trim() : art.id, PAGE + "#" + art.id,
-                        text ? first_sentence(text.textContent) : "",
-                        meta ? meta.textContent.trim() : "");
+            var m = meta ? meta.textContent.replace(/\s+/g, " ").trim() : "";
+            return item(title ? title.textContent.trim() : art.id, PAGE + "#" + art.id,
+                        text ? first_sentence(text.textContent) : "", m);
           });
         })
-        .catch(function () { return []; });
+        .catch(function () { return null; });
 
       var fromGitHub = fetch("https://api.github.com/users/" + USER + "/repos?per_page=100&type=owner", {
         headers: { "Accept": "application/vnd.github+json" }
@@ -217,29 +215,27 @@
           return repos
             .filter(function (r) { return (r.topics || []).indexOf(TOPIC) !== -1; })
             .map(function (r) {
-              var meta = ["GitHub", r.language, r.stargazers_count ? "★ " + r.stargazers_count : ""]
-                .filter(Boolean).join(" · ");
-              return card(r.name, r.html_url, first_sentence(r.description || ""), meta);
+              var meta = new Date(r.created_at).getFullYear() + " · GitHub";
+              return item(r.name, r.html_url, first_sentence(r.description || ""), meta);
             });
         })
-        .catch(function () { return []; });
+        .catch(function () { return null; });
 
       Promise.all([fromSite, fromGitHub]).then(function (lists) {
-        function by_title(a, b) {
-          return a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "en", { sensitivity: "base" });
+        var projects = lists[0], repos = lists[1];
+        var failed = !projects && !repos ? "The portfolio could not be loaded."
+                   : !projects ? "The projects could not be loaded."
+                   : !repos ? "The repositories could not be loaded." : "";
+        if (failed) {
+          var fb = document.getElementById("portfolio-fallback");
+          fb.textContent = failed;
+          fb.hidden = false;
         }
-        var projects = lists[0].sort(by_title), repos = lists[1].sort(by_title);
-        if (projects.length) {
-          projects.forEach(function (c) { box.appendChild(c); });
-          var fb = document.getElementById("projects-fallback");
-          if (fb) fb.hidden = true;
-        }
-        if (repos.length) {
-          repos.forEach(function (c) { repoBox.appendChild(c); });
-          repoBox.hidden = false;
-          var rfb = document.getElementById("repos-fallback");
-          if (rfb) rfb.hidden = true;
-        }
+        (projects || []).concat(repos || [])
+          .sort(function (a, b) {
+            return a.title.localeCompare(b.title, "en", { sensitivity: "base" });
+          })
+          .forEach(function (it) { box.appendChild(it.node); });
       });
     })();
   </script>
