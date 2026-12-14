@@ -4,7 +4,7 @@
 
 ```
 .
-├── index.html            Home: Portfolio slideshow + project cards (left), latest notes (right)
+├── index.html            Home: Portfolio slideshow + project list (left), latest notes (right)
 ├── projects/             Projects: index.html (one section per project) and its images
 ├── publications/         Publications: index.html (articles, conference papers, PhD thesis, patents, talks)
 ├── about-me.html         About me
@@ -54,9 +54,9 @@ The names are fixed: if you rename them, Jekyll stops recognising them.
 
 ## Pages
 
-- **Home** (`index.html`): tagline, the Portfolio (image slideshow and project cards), and the latest notes on the right. On screens narrower than 860 px the latest notes move below the Portfolio.
+- **Home** (`index.html`): tagline, the Portfolio (image slideshow and project list), and the latest notes on the right. On screens narrower than 860 px the latest notes move below the Portfolio.
 - **Blog** (`blog/index.html`): all posts grouped by year, and a list by tag.
-- **Projects** (`projects/index.html`): one section per project, newest first, with its images in the same folder (separate from the slideshow images in `portfolio/`). Each section has an `id` that the slideshow and the project cards of the home page link to.
+- **Projects** (`projects/index.html`): one section per project, newest first, with its images in the same folder (separate from the slideshow images in `portfolio/`). Each section has an `id` that the slideshow and the project list of the home page link to.
 - **Publications** (`publications/index.html`): journal articles, conference papers, the PhD thesis, the patents and the public talks, written by hand. The full record, with citations and legal status, is in `perfil-base` (`publications.md`, `patents.md` and `talks.md`); the page only shows what is worth publishing. Patents are grouped by line of work and link to Google Patents; applications that were refused or withdrawn are shown only as their WO/EP number.
 - **About me** (`about-me.html`): bio, photo and links to other profiles.
 
@@ -84,7 +84,7 @@ Drafts go in `blog/_drafts/` without a date in the file name. To preview them lo
 
 ## Previewing locally
 
-GitHub Pages builds the site with Jekyll automatically when you push. On your computer you always have to run Jekyll to see it: opening the HTML files directly in the browser shows the pages without styles, without the latest notes and without the portfolio cards.
+GitHub Pages builds the site with Jekyll automatically when you push. On your computer you always have to run Jekyll to see it: opening the HTML files directly in the browser shows the pages without styles, without the latest notes and without the portfolio list.
 
 First time only (Ubuntu):
 
@@ -114,8 +114,8 @@ To include the drafts of `blog/_drafts/`, add `--drafts`. If port 4000 is busy, 
 - **Email:** the contact address is `email:` in `_config.yml`. Pages show it with `{% include email.html %}` (or `{% include email.html text="Email" %}` for a fixed text). The include writes the `mailto:` link with JavaScript, so the full address is not in the HTML for simple spam bots; without JavaScript it shows `user [at] domain`. It is used in the About me page and in the contact line at the end of each post (`_layouts/post.html`).
 
 - **Menu:** the header (logo and menu) lives in one place, `_includes/header.html`, included by every page. The current page is marked when its URL matches `page.url`; the Scratchpad is also marked while reading a post. To add a page to the menu, add an entry there with its URL.
-- **Portfolio images:** they are in `portfolio/`, named `NN.ext` or `NN-M.ext` (`NN` = group, `M` = photo in the group); the slideshow shows them ordered by file name. Their captions and links are in the table of `portfolio/captions.md`. To add a photo, copy it into `portfolio/` and add a row to the table. The page reads the table when it loads, so to preview it locally you need a web server (`tools/serve.sh` or `python3 -m http.server`), not the file opened directly.
-- **Portfolio projects:** the cards under the slideshow come from two places, both marked with `portfolio`: the projects of `projects/index.html` and the GitHub repositories. See [Choosing the portfolio projects](#choosing-the-portfolio-projects).
+- **Portfolio images:** they are in `portfolio/`, named `NN.ext` or `NN-M.ext` (`NN` = group, `M` = photo in the group); the slideshow shows them ordered by file name, changing image every 3 seconds (it stops while the mouse is over it). Their captions and links are in the table of `portfolio/captions.md`. To add a photo, copy it into `portfolio/` and add a row to the table. The page reads the table when it loads, so to preview it locally you need a web server (`tools/serve.sh` or `python3 -m http.server`), not the file opened directly.
+- **Portfolio projects:** the list under the slideshow comes from two places, both marked with `portfolio`: the projects of `projects/index.html` and the GitHub repositories. See [Choosing the portfolio projects](#choosing-the-portfolio-projects).
 - **Latest notes:** the five newest posts, listed by Jekyll when the site is built. Nothing to maintain: publishing a post updates them.
 - **Post files:** every file that belongs to a post (images, talk slides, PDFs, short videos) goes in `blog/files/`, not in `blog/_posts/`: Jekyll 3 (the version GitHub Pages uses) does not publish files from `_posts/` that are not posts. Name them in lower case without accents; images are `<post>-<n>.ext`, where `<post>` is the name of the post's folder in `my_scratchpad` with `-` instead of `_` and `n` their order in the post (e.g. `kinematics-delta-2-robot-1.png`). Reference them with an absolute path, e.g. `![Diagram](/blog/files/name.png)`. Files live next to the content that explains them; the Publications page only links to them.
   - **Videos:** a short video made for the post goes in `blog/files/` and is shown with `<video>`. A long video, or one already in the YouTube channel, is embedded with an `<iframe>` from `https://www.youtube-nocookie.com/embed/<id>`, so YouTube sets no cookies until the reader plays it.
@@ -123,14 +123,14 @@ To include the drafts of `blog/_drafts/`, add `--drafts`. If port 4000 is busy, 
 
 ## Choosing the portfolio projects
 
-The project cards of the home page are not written in `index.html`: they are read when the page opens from two places, and both use the same word, `portfolio`, to choose what is shown:
+The project list of the home page is not written in `index.html`: it is read when the page opens from two places, and both use the same word, `portfolio`, to choose what is shown:
 
-- **Projects of the website** (`projects/index.html`) with the class `portfolio`. Their cards link to the project in the Projects page.
-- **GitHub repositories** of `dgerod` with the topic `portfolio`. Their cards link to the repository.
+- **Projects of the website** (`projects/index.html`) with the class `portfolio`. They link to the project in the Projects page.
+- **GitHub repositories** of `dgerod` with the topic `portfolio`. They link to the repository.
 
-The cards are shown in two blocks: first the projects of the website, followed by the link "All projects", and then the GitHub repositories, followed by the link "All repositories". Each block is sorted alphabetically by title (ignoring upper and lower case). If no repository can be shown, the GitHub cards are hidden and a message with a link to the GitHub repositories is shown instead; the link "All repositories" is always shown.
+Both are shown together in a single list, sorted alphabetically by title (ignoring upper and lower case), followed by the links "All projects" and "All repositories", which are always shown.
 
-Each source works on its own: if one cannot be read, the cards of the other are still shown. If the projects of the website cannot be read, a message with a link to the Projects page is shown instead.
+Each source works on its own: if one cannot be read, the entries of the other are still shown, and a short message under the list says which one failed ("The projects could not be loaded." or "The repositories could not be loaded."); if neither can be read, it says "The portfolio could not be loaded.". A source that is read but has nothing marked is not a failure, so no message is shown. Without JavaScript, only the two links are shown.
 
 ### Projects of the website
 
@@ -140,34 +140,33 @@ To show a project on the home page, add `portfolio` to the class of its `<articl
 <article class="case portfolio" id="robstar">
 ```
 
-For each marked project, the card shows:
+For each marked project, the list shows:
 
-| In the card | Taken from |
+| In the list | Taken from |
 |---|---|
 | Title (with a link to `projects/#id`) | the `<h3>` and the `id` of the `<article>` |
 | Text | the first sentence of the first paragraph after `case-meta`, cut at about 170 characters with "…" |
 | Dates and organisation | the `<p class="case-meta">` |
 
-The image, the other paragraphs and the links of the project are not shown in the card.
+The image, the other paragraphs and the links of the project are not shown in the list.
 
 Tips:
 
-- Write a short first sentence that says what the project is: it is the text of the card.
-- The cards are shown in two columns, so an even number of projects looks better.
-- The projects of the website are sorted alphabetically by title, not in the order of `projects/index.html`.
-- The page reads `projects/index.html` when it loads, so to preview the cards locally you need a web server (`tools/serve.sh`), not the file opened directly.
+- Write a short first sentence that says what the project is: it is the text shown in the list.
+- The projects of the website are sorted alphabetically by title together with the repositories, not in the order of `projects/index.html`.
+- The page reads `projects/index.html` when it loads, so to preview the list locally you need a web server (`tools/serve.sh`), not the file opened directly.
 
 ### GitHub repositories
 
 To show a repository on the home page, add the topic `portfolio` to it on GitHub (repository page → ⚙ next to "About" → Topics); to hide it, remove the topic. Only public repositories owned by `dgerod` are considered.
 
-| In the card | Taken from |
+| In the list | Taken from |
 |---|---|
 | Title (with a link to the repository) | the name of the repository |
 | Text | the first sentence of the repository description ("About"), cut at about 170 characters with "…" |
-| Meta | "GitHub", the main language and the stars, if any |
+| Year and "GitHub" | the year the repository was created, e.g. "2026 · GitHub" |
 
-Write a description that says what the repository is: it is the text of the card. The GitHub API allows about 60 requests per hour per visitor without logging in; if the limit is reached, only the projects of the website are shown.
+Write a description that says what the repository is: it is the text shown in the list. The GitHub API allows about 60 requests per hour per visitor without logging in; if the limit is reached, only the projects of the website are shown, with the message "The repositories could not be loaded.".
 
 ## Publishing
 
