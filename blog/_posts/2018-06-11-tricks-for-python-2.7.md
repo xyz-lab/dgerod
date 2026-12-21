@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: python software programming tricks note
+tags: python software programming
 ---
 
 # My Python Tricks

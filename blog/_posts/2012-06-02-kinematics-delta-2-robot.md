@@ -1,6 +1,6 @@
 ---
 layout: post
-tags: robotics delta-2_robot robot kinematics algorithms note
+tags: robotics delta-2_robot robot kinematics algorithms
 ---
 
 # Kinematics of a delta-2 robot 
