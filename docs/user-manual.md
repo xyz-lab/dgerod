@@ -15,8 +15,7 @@
 ├── blog/
 │   ├── index.html        Blog page (/blog/): posts by year and by tag
 │   ├── _posts/           Blog posts, in Markdown
-│   ├── images/           Images used by the posts
-│   ├── files/            Other files used by the posts (e.g. talk slides, PDF)
+│   ├── files/            Files used by the posts (images, talk slides, PDFs, short videos)
 │   └── _drafts/          Drafts (not published)
 ├── _includes/
 │   ├── header.html       Header (logo and menu) shared by every page
